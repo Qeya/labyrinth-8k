@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
 
@@ -119,10 +119,16 @@ def _build_daily_bundle(
 
 
 def _cmd_daily(args: argparse.Namespace) -> int:
-    target_date = args.date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    target_date = args.date or datetime.now(UTC).strftime("%Y-%m-%d")
     palette = Palette(bg=args.bg_color, wall=args.wall_color, solution=args.solution_color)
 
-    wallpaper_svg, solution_svg, random_color_svg, random_color_solution_svg, manifest = _build_daily_bundle(
+    (
+        wallpaper_svg,
+        solution_svg,
+        random_color_svg,
+        random_color_solution_svg,
+        manifest,
+    ) = _build_daily_bundle(
         seed=target_date,
         date_label=target_date,
         algorithm=args.algorithm,
@@ -140,13 +146,26 @@ def _cmd_daily(args: argparse.Namespace) -> int:
     save_svg(solution_svg, daily_dir / "latest_solution.svg")
     save_svg(random_color_svg, daily_dir / "latest_color.svg")
     save_svg(random_color_solution_svg, daily_dir / "latest_color_solution.svg")
-    (daily_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    (daily_dir / "manifest.json").write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
+    )
 
     if args.png:
-        save_png_from_svg(wallpaper_svg, daily_dir / "latest.png", width=args.width, height=args.height)
-        save_png_from_svg(solution_svg, daily_dir / "latest_solution.png", width=args.width, height=args.height)
-        save_png_from_svg(random_color_svg, daily_dir / "latest_color.png", width=args.width, height=args.height)
-        save_png_from_svg(random_color_solution_svg, daily_dir / "latest_color_solution.png", width=args.width, height=args.height)
+        save_png_from_svg(
+            wallpaper_svg, daily_dir / "latest.png", width=args.width, height=args.height
+        )
+        save_png_from_svg(
+            solution_svg, daily_dir / "latest_solution.png", width=args.width, height=args.height
+        )
+        save_png_from_svg(
+            random_color_svg, daily_dir / "latest_color.png", width=args.width, height=args.height
+        )
+        save_png_from_svg(
+            random_color_solution_svg,
+            daily_dir / "latest_color_solution.png",
+            width=args.width,
+            height=args.height,
+        )
 
     if args.archive:
         archive_dir = Path(args.archive_dir)
@@ -155,10 +174,30 @@ def _cmd_daily(args: argparse.Namespace) -> int:
         save_svg(random_color_svg, archive_dir / f"{target_date}_color.svg")
         save_svg(random_color_solution_svg, archive_dir / f"{target_date}_color_solution.svg")
         if args.png:
-            save_png_from_svg(wallpaper_svg, archive_dir / f"{target_date}.png", width=args.width, height=args.height)
-            save_png_from_svg(solution_svg, archive_dir / f"{target_date}_solution.png", width=args.width, height=args.height)
-            save_png_from_svg(random_color_svg, archive_dir / f"{target_date}_color.png", width=args.width, height=args.height)
-            save_png_from_svg(random_color_solution_svg, archive_dir / f"{target_date}_color_solution.png", width=args.width, height=args.height)
+            save_png_from_svg(
+                wallpaper_svg,
+                archive_dir / f"{target_date}.png",
+                width=args.width,
+                height=args.height,
+            )
+            save_png_from_svg(
+                solution_svg,
+                archive_dir / f"{target_date}_solution.png",
+                width=args.width,
+                height=args.height,
+            )
+            save_png_from_svg(
+                random_color_svg,
+                archive_dir / f"{target_date}_color.png",
+                width=args.width,
+                height=args.height,
+            )
+            save_png_from_svg(
+                random_color_solution_svg,
+                archive_dir / f"{target_date}_color_solution.png",
+                width=args.width,
+                height=args.height,
+            )
 
     if args.update_readme:
         update_readme(Path(args.readme), manifest, archived=args.archive, png_exported=args.png)
@@ -178,7 +217,7 @@ def _cmd_generate(args: argparse.Namespace) -> int:
     height = args.height or (preset.height if preset else 4800)
     unit = args.unit or (preset.default_unit if preset else DEFAULT_UNIT)
     border = args.border or (preset.default_border if preset else 2)
-    seed = args.seed or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    seed = args.seed or datetime.now(UTC).strftime("%Y-%m-%d")
 
     if args.color_mode in ("random", "random-dark", "random-light"):
         pol: Literal["auto", "dark", "light"] = (
@@ -198,7 +237,9 @@ def _cmd_generate(args: argparse.Namespace) -> int:
             solution=args.solution_color or base_palette.solution,
         )
 
-    geometry = MazeGeometry.from_canvas(width=width, height=height, unit=unit, border_squares=border)
+    geometry = MazeGeometry.from_canvas(
+        width=width, height=height, unit=unit, border_squares=border
+    )
     edges = generate_maze(geometry.cols, geometry.rows, algorithm=args.algorithm, seed=seed)
     analysis = solve_maze(geometry.cols, geometry.rows, edges)
 
@@ -219,7 +260,10 @@ def _cmd_generate(args: argparse.Namespace) -> int:
         save_png_from_svg(wallpaper_svg, out_path.with_suffix(".png"), width=width, height=height)
         if args.solution_out:
             save_png_from_svg(
-                solution_svg, Path(args.solution_out).with_suffix(".png"), width=width, height=height
+                solution_svg,
+                Path(args.solution_out).with_suffix(".png"),
+                width=width,
+                height=height,
             )
 
     print(
@@ -238,7 +282,10 @@ def _cmd_gui(_: argparse.Namespace) -> int:
 def _cmd_presets(_: argparse.Namespace) -> int:
     print("Resolution Presets:")
     for key, p in PRESETS.items():
-        print(f"  {key:<14} {p.width}x{p.height} ({p.aspect:<6})  unit={p.default_unit}  border={p.default_border}")
+        print(
+            f"  {key:<14} {p.width}x{p.height} ({p.aspect:<6})  "
+            f"unit={p.default_unit}  border={p.default_border}"
+        )
     print("\nPalettes:")
     for key, pal in PALETTES.items():
         print(f"  {key:<16} bg={pal.bg}  wall={pal.wall}  solution={pal.solution}")
@@ -250,11 +297,15 @@ def _cmd_presets(_: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="labyrinth8k",
-        description="Deterministic 8K procedural maze wallpaper generator, random color engine & GUI.",
+        description=(
+            "Deterministic 8K procedural maze wallpaper generator, random color engine & GUI."
+        ),
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    daily = sub.add_parser("daily", help="Generate daily 8K wallpaper, flush solution, random color edition & README.")
+    daily = sub.add_parser(
+        "daily", help="Generate daily 8K wallpaper, flush solution, random color edition & README."
+    )
     daily.add_argument("--date", default="", help="ISO date YYYY-MM-DD (defaults to today UTC)")
     daily.add_argument("--algorithm", default="dfs", choices=sorted(ALGORITHMS))
     daily.add_argument("--width", type=int, default=7680)
@@ -269,12 +320,16 @@ def build_parser() -> argparse.ArgumentParser:
     daily.add_argument("--daily-dir", default="daily")
     daily.add_argument("--archive", action="store_true")
     daily.add_argument("--archive-dir", default="archive")
-    daily.add_argument("--png", action="store_true", help="Export 8K PNGs via rsvg-convert or cairosvg")
+    daily.add_argument(
+        "--png", action="store_true", help="Export 8K PNGs via rsvg-convert or cairosvg"
+    )
     daily.add_argument("--update-readme", action="store_true")
     daily.add_argument("--readme", default="README.md")
     daily.set_defaults(func=_cmd_daily)
 
-    gen = sub.add_parser("generate", help="Generate a custom maze wallpaper with optional random opposite colors.")
+    gen = sub.add_parser(
+        "generate", help="Generate a custom maze wallpaper with optional random opposite colors."
+    )
     gen.add_argument("--seed", default="")
     gen.add_argument("--algorithm", default="dfs", choices=sorted(ALGORITHMS))
     gen.add_argument("--preset", choices=sorted(PRESETS), default="8k-16x10")
@@ -282,7 +337,11 @@ def build_parser() -> argparse.ArgumentParser:
     gen.add_argument("--height", type=int, default=0)
     gen.add_argument("--unit", type=int, default=0)
     gen.add_argument("--border", type=int, default=0)
-    gen.add_argument("--color-mode", default="default", choices=["default", "random", "random-dark", "random-light"])
+    gen.add_argument(
+        "--color-mode",
+        default="default",
+        choices=["default", "random", "random-dark", "random-light"],
+    )
     gen.add_argument("--palette", default="default", choices=sorted(PALETTES))
     gen.add_argument("--bg-color", default="")
     gen.add_argument("--wall-color", default="")
@@ -296,7 +355,9 @@ def build_parser() -> argparse.ArgumentParser:
     gui = sub.add_parser("gui", help="Launch the interactive desktop GUI studio.")
     gui.set_defaults(func=_cmd_gui)
 
-    presets = sub.add_parser("presets", help="List available resolutions, palettes, and algorithms.")
+    presets = sub.add_parser(
+        "presets", help="List available resolutions, palettes, and algorithms."
+    )
     presets.set_defaults(func=_cmd_presets)
     return parser
 

@@ -55,11 +55,13 @@ def format_stats_table(manifest: dict[str, Any]) -> str:
         ),
         (
             f"| **Default Palette** | BG `{manifest['bg_color']}` &middot; "
-            f"Wall `{manifest['wall_color']}` &middot; Flush Solution `{manifest['solution_color']}` |"
+            f"Wall `{manifest['wall_color']}` &middot; "
+            f"Flush Solution `{manifest['solution_color']}` |"
         ),
         (
             f"| **Random Color Pair** | `{rc.get('polarity', 'dark')}` &middot; "
-            f"BG `{rc.get('bg', '')}` &middot; Wall `{rc.get('wall', '')}` (`{rc.get('contrast', '')}:1`) |"
+            f"BG `{rc.get('bg', '')}` &middot; Wall `{rc.get('wall', '')}` "
+            f"(`{rc.get('contrast', '')}:1`) |"
         ),
     ]
     return "\n".join(rows)
@@ -95,19 +97,23 @@ def update_readme(
     random_block = (
         f'<p align="center">\n'
         f"  <sub>Today's roll: <strong>{str(rc.get('polarity', 'dark')).upper()}</strong> polarity "
-        f"&middot; BG <code>{rc.get('bg', '')}</code> &middot; Wall <code>{rc.get('wall', '')}</code> "
+        f"&middot; BG <code>{rc.get('bg', '')}</code> "
+        f"&middot; Wall <code>{rc.get('wall', '')}</code> "
         f"&middot; Solution <code>{rc.get('solution', '')}</code> "
         f"&middot; Contrast <code>{rc.get('contrast', '')}:1</code></sub>\n"
         f"</p>\n\n"
         f'<a href="daily/latest_color.{ext}">\n'
-        f'  <img src="daily/latest_color.svg" alt="Daily random opposite-color 8K maze wallpaper" width="100%" />\n'
+        f'  <img src="daily/latest_color.svg" '
+        f'alt="Daily random opposite-color 8K maze wallpaper" width="100%" />\n'
         f"</a>\n\n"
         f"<br />\n\n"
         f"<details>\n"
-        f"<summary>Reveal Random Color Solution (<code>{rc.get('solution', '')}</code>)</summary>\n\n"
+        f"<summary>Reveal Random Color Solution "
+        f"(<code>{rc.get('solution', '')}</code>)</summary>\n\n"
         f"<br />\n\n"
         f'<a href="daily/latest_color_solution.{ext}">\n'
-        f'  <img src="daily/latest_color_solution.svg" alt="Daily random color maze solution" width="100%" />\n'
+        f'  <img src="daily/latest_color_solution.svg" '
+        f'alt="Daily random color maze solution" width="100%" />\n'
         f"</a>\n\n"
         f"</details>"
     )

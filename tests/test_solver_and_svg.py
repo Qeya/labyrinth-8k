@@ -14,7 +14,9 @@ def test_flush_dark_red_solution_svg() -> None:
 
     pal = Palette(bg=DEFAULT_BG_COLOR, wall=DEFAULT_WALL_COLOR, solution="#8B0000")
     clean_svg = render_svg(g, edges, palette=pal)
-    solved_svg = render_svg(g, edges, palette=pal, solution=analysis.solution, solution_style="flush")
+    solved_svg = render_svg(
+        g, edges, palette=pal, solution=analysis.solution, solution_style="flush"
+    )
 
     assert 'stroke="#8B0000"' not in clean_svg
     assert 'stroke="#8B0000" stroke-width="160"' in solved_svg
