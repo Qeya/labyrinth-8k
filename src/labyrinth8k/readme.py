@@ -100,14 +100,14 @@ def update_readme(
         f"&middot; Contrast <code>{rc.get('contrast', '')}:1</code></sub>\n"
         f"</p>\n\n"
         f'<a href="daily/latest_color.{ext}">\n'
-        f'  <img src="daily/latest_color.svg" alt="Today's random opposite-color 8K maze wallpaper" width="100%" />\n'
+        f'  <img src="daily/latest_color.svg" alt="Daily random opposite-color 8K maze wallpaper" width="100%" />\n'
         f"</a>\n\n"
         f"<br />\n\n"
         f"<details>\n"
         f"<summary>Reveal Random Color Solution (<code>{rc.get('solution', '')}</code>)</summary>\n\n"
         f"<br />\n\n"
         f'<a href="daily/latest_color_solution.{ext}">\n'
-        f'  <img src="daily/latest_color_solution.svg" alt="Today's random color maze solution" width="100%" />\n'
+        f'  <img src="daily/latest_color_solution.svg" alt="Daily random color maze solution" width="100%" />\n'
         f"</a>\n\n"
         f"</details>"
     )
@@ -134,7 +134,9 @@ def update_readme(
     )
 
     existing_rows = [
-        row for row in _extract_existing_history_rows(content) if not row.startswith(f"| `{date_str}`")
+        row
+        for row in _extract_existing_history_rows(content)
+        if not row.startswith(f"| `{date_str}`")
     ]
     history_rows = [new_row, *existing_rows[: max_history - 1]]
     history_block = "\n".join(

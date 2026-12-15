@@ -71,9 +71,7 @@ def render_svg(
         # Flush mode fills 100% of the corridor width seamlessly with zero inner gap/border,
         # aligned flush with the top entrance and bottom exit walls.
         sol_width = (
-            g.unit
-            if solution_style == "flush"
-            else max(4, round(g.unit * solution_stroke_ratio))
+            g.unit if solution_style == "flush" else max(4, round(g.unit * solution_stroke_ratio))
         )
         half = sol_width // 2
         sol_points = [f"M {ent_x} {g.margin_y + half}"]
@@ -122,7 +120,7 @@ def save_png_from_svg(
     except ImportError as exc:
         raise RuntimeError(
             "PNG export requires either 'rsvg-convert' (librsvg) or 'cairosvg'. "
-            "Install one via 'sudo apt install librsvg2-bin' or 'pip install -e ".[png]"'."
+            "Install one via 'sudo apt install librsvg2-bin' or 'pip install -e .[png]'."
         ) from exc
 
     cairosvg.svg2png(
