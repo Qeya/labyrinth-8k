@@ -1,0 +1,131 @@
+name: Daily 8K Maze Wallpaper
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "ISO date override (YYYY-MM-DD, blank = today UTC)"
+        required: false
+        default: ""
+      algorithm:
+        description: "Spanning-tree algorithm"
+        required: false
+        default: "dfs"
+        type: choice
+        options:
+          - dfs
+          - prim
+          - kruskal
+          - hunt_and_kill
+          - wilson
+      unit:
+        description: "Grid square size in pixels (default consistent 160)"
+        required: false
+        default: "160"
+      color_polarity:
+        description: "Random color edition polarity"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - dark
+          - light
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-maze-generation
+  cancel-in-progress: false
+
+jobs:
+  generate-daily-maze:
+    name: Generate 8K PNGs & Publish via Machine Account
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Verify Machine Account Secret
+        env:
+          BOT_PAT: ${{ secrets.VOWI_PAT }}
+        run: |
+          if [ -z "$BOT_PAT" ]; then
+            echo "::error::Missing secret VOWI_PAT. Add your 2nd machine account Fine-Grained PAT (Contents: Write) in Repository Secrets."
+            exit 1
+          fi
+
+      - name: Checkout repository using Machine Account PAT
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.VOWI_PAT }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Install native 8K SVG-to-PNG rasterizer (librsvg)
+        if: ${{ true }}
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install labyrinth8k package
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run unit tests before publishing
+        run: pytest -q
+
+      - name: Generate daily 8K wallpaper, flush dark-red solution, random color edition & README
+        id: build
+        env:
+          INPUT_DATE: ${{ github.event.inputs.date }}
+          INPUT_ALGO: ${{ github.event.inputs.algorithm || 'dfs' }}
+          INPUT_UNIT: ${{ github.event.inputs.unit || '160' }}
+          INPUT_POLARITY: ${{ github.event.inputs.color_polarity || 'auto' }}
+        run: |
+          TARGET_DATE="${INPUT_DATE:-$(date -u +%Y-%m-%d)}"
+          echo "date=$TARGET_DATE" >> "$GITHUB_OUTPUT"
+
+          labyrinth8k daily \
+            --date "$TARGET_DATE" \
+            --algorithm "$INPUT_ALGO" \
+            --width 7680 \
+            --height 4800 \
+            --unit "$INPUT_UNIT" \
+            --border 2 \
+            --bg-color "#0D1117" \
+            --wall-color "#4B5578" \
+            --solution-color "#8B0000" \
+            --solution-style "flush" \
+            --random-polarity "$INPUT_POLARITY" \
+            --update-readme \
+            --png \
+            --archive
+
+      - name: Commit & push as 2nd Machine Account
+        env:
+          BOT_NAME: ${{ secrets.MACHINE_BOT_NAME || 'vowi' }}
+          BOT_EMAIL: ${{ secrets.MACHINE_BOT_EMAIL || 'vowi@users.noreply.github.com' }}
+          TARGET_DATE: ${{ steps.build.outputs.date }}
+        run: |
+          git config user.name "$BOT_NAME"
+          git config user.email "$BOT_EMAIL"
+
+          git add daily/ README.md archive/
+
+          if git diff --cached --quiet; then
+            echo "No changes detected for $TARGET_DATE — skipping commit."
+            exit 0
+          fi
+
+          SEED_HASH=$(python -c "import json; print(json.load(open('daily/manifest.json'))['seed_fingerprint'])")
+          git commit \
+            -m "chore(daily): generate 8K maze PNGs for ${TARGET_DATE} [${SEED_HASH}]" \
+            -m "Co-authored-by: Rehan Bharwani <hey@rehan.lol>"
+          git push origin HEAD:main
