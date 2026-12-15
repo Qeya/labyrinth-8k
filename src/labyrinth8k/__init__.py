@@ -1,4 +1,4 @@
-"""labyrinth8k: Deterministic 8K procedural maze wallpaper generator, random opposite-color engine & GUI."""
+"""labyrinth8k: Deterministic 8K maze wallpaper, random color engine, and GUI."""
 
 from .algorithms import ALGORITHMS, generate_maze
 from .colors import RandomColorPair, contrast_ratio, generate_random_color_pair

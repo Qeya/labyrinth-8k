@@ -4,13 +4,19 @@ from __future__ import annotations
 
 import random
 import tkinter as tk
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 from .algorithms import ALGORITHMS, generate_maze
 from .colors import PolarityMode, generate_random_color_pair
-from .config import DEFAULT_BG_COLOR, DEFAULT_SOLUTION_COLOR, DEFAULT_WALL_COLOR, MazeGeometry, Palette
+from .config import (
+    DEFAULT_BG_COLOR,
+    DEFAULT_SOLUTION_COLOR,
+    DEFAULT_WALL_COLOR,
+    MazeGeometry,
+    Palette,
+)
 from .renderer import SolutionStyle, render_svg, save_png_from_svg, save_svg
 from .solver import solve_maze
 
@@ -22,7 +28,7 @@ class LabyrinthApp(tk.Tk):
         self.geometry("1120x720")
         self.configure(bg="#0D1117")
 
-        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        today = datetime.now(UTC).strftime("%Y-%m-%d")
         self.seed_var = tk.StringVar(value=today)
         self.algo_var = tk.StringVar(value="dfs")
         self.unit_var = tk.IntVar(value=160)
@@ -59,9 +65,9 @@ class LabyrinthApp(tk.Tk):
             )
 
         add_label("Seed / Date")
-        tk.Entry(sidebar, textvariable=self.seed_var, bg="#0D1117", fg="#FFFFFF", insertbackground="#FFF").pack(
-            fill=tk.X
-        )
+        tk.Entry(
+            sidebar, textvariable=self.seed_var, bg="#0D1117", fg="#FFFFFF", insertbackground="#FFF"
+        ).pack(fill=tk.X)
 
         add_label("Algorithm")
         ttk.Combobox(
@@ -164,15 +170,19 @@ class LabyrinthApp(tk.Tk):
 
     def _roll_fresh(self) -> None:
         tag = f"{random.randrange(16**6):06x}"
-        self.seed_var.set(f"{datetime.now(timezone.utc).strftime('%Y-%m-%d')}-{tag}")
+        self.seed_var.set(f"{datetime.now(UTC).strftime('%Y-%m-%d')}-{tag}")
         self.regenerate()
 
     def regenerate(self) -> None:
         unit = int(self.unit_var.get())
-        self.geometry_obj = MazeGeometry.from_canvas(7680, 4800, unit=unit, border_squares=int(self.border_var.get()))
+        self.geometry_obj = MazeGeometry.from_canvas(
+            7680, 4800, unit=unit, border_squares=int(self.border_var.get())
+        )
         seed = self.seed_var.get().strip() or "daily"
         algo = self.algo_var.get()
-        self.edges = generate_maze(self.geometry_obj.cols, self.geometry_obj.rows, algorithm=algo, seed=seed)
+        self.edges = generate_maze(
+            self.geometry_obj.cols, self.geometry_obj.rows, algorithm=algo, seed=seed
+        )
         analysis = solve_maze(self.geometry_obj.cols, self.geometry_obj.rows, self.edges)
         self.solution = analysis.solution
 
@@ -250,7 +260,9 @@ class LabyrinthApp(tk.Tk):
                     oy + (g.origin_y + cy * g.cell_pitch) * scale,
                 ])
             pts.extend([ext_x, oy + (g.margin_y + g.maze_h - half) * scale])
-            self.canvas.create_line(*pts, fill=self.palette.solution, width=sol_w, capstyle=tk.PROJECTING)
+            self.canvas.create_line(
+                *pts, fill=self.palette.solution, width=sol_w, capstyle=tk.PROJECTING
+            )
 
     def _current_svg(self) -> str:
         style: SolutionStyle = "flush" if self.solution_style_var.get() == "flush" else "line"
@@ -263,17 +275,26 @@ class LabyrinthApp(tk.Tk):
         )
 
     def _export_png(self) -> None:
-        dest = filedialog.asksaveasfilename(defaultextension=".png", filetypes=[("PNG image", "*.png")])
+        dest = filedialog.asksaveasfilename(
+            defaultextension=".png", filetypes=[("PNG image", "*.png")]
+        )
         if not dest:
             return
         try:
-            save_png_from_svg(self._current_svg(), Path(dest), width=self.geometry_obj.width, height=self.geometry_obj.height)
+            save_png_from_svg(
+                self._current_svg(),
+                Path(dest),
+                width=self.geometry_obj.width,
+                height=self.geometry_obj.height,
+            )
             messagebox.showinfo("Exported", f"Saved crisp 8K PNG to:\n{dest}")
         except Exception as exc:
             messagebox.showerror("PNG Export Error", str(exc))
 
     def _export_svg(self) -> None:
-        dest = filedialog.asksaveasfilename(defaultextension=".svg", filetypes=[("SVG vector", "*.svg")])
+        dest = filedialog.asksaveasfilename(
+            defaultextension=".svg", filetypes=[("SVG vector", "*.svg")]
+        )
         if not dest:
             return
         save_svg(self._current_svg(), Path(dest))

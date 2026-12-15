@@ -23,7 +23,7 @@ def render_svg(
     solution_stroke_ratio: float = 0.34,
     description: str = "",
 ) -> str:
-    """Build an exact-pixel SVG document for clean wallpaper or minimalist flush dark-red solution."""
+    """Build an exact-pixel SVG document for wallpaper or a minimalist flush dark-red solution."""
     pal = palette or Palette()
     g = geometry
 
@@ -50,7 +50,10 @@ def render_svg(
     full_path = " ".join(corridor_commands)
 
     lines = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {g.width} {g.height}" width="{g.width}" height="{g.height}">',
+        (
+            f'<svg xmlns="http://www.w3.org/2000/svg" '
+            f'viewBox="0 0 {g.width} {g.height}" width="{g.width}" height="{g.height}">'
+        ),
     ]
     if description:
         escaped = description.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -59,7 +62,10 @@ def render_svg(
     lines.extend(
         [
             f'  <rect width="100%" height="100%" fill="{pal.bg}" />',
-            f'  <rect x="{g.margin_x}" y="{g.margin_y}" width="{g.maze_w}" height="{g.maze_h}" fill="{pal.wall}" />',
+            (
+                f'  <rect x="{g.margin_x}" y="{g.margin_y}" '
+                f'width="{g.maze_w}" height="{g.maze_h}" fill="{pal.wall}" />'
+            ),
             (
                 f'  <path d="{full_path}" fill="none" stroke="{pal.bg}" '
                 f'stroke-width="{g.unit}" stroke-linecap="square" stroke-linejoin="miter" />'
