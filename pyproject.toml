@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "labyrinth8k"
+version = "1.1.0"
+description = "Deterministic 8K 16:10 procedural maze wallpapers exported daily as crisp PNG & SVG — featuring default GitHub slate (#0D1117 / #4B5578), a daily random opposite-color light/dark edition, a flush solution path, and a native desktop GUI."
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.11"
+keywords = ["maze", "wallpaper", "8k", "png", "svg", "procedural", "spanning-tree", "gui"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Environment :: X11 Applications",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Artistic Software",
+  "Topic :: Multimedia :: Graphics",
+]
+dependencies = []
+
+[project.optional-dependencies]
+png = ["cairosvg>=2.7.1"]
+dev = ["pytest>=8.2.0", "ruff>=0.6.0", "mypy>=1.11.0"]
+
+[project.scripts]
+labyrinth8k = "labyrinth8k.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Qeya/labyrinth-8k"
+Repository = "https://github.com/Qeya/labyrinth-8k"
+Issues = "https://github.com/Qeya/labyrinth-8k/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
