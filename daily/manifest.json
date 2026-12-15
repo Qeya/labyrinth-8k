@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-15",
+  "seed": "2026-12-15",
+  "seed_fingerprint": "95666ca1a916",
+  "algorithm": "dfs",
+  "width": 7680,
+  "height": 4800,
+  "unit": 160,
+  "border_squares": 2,
+  "cols": 21,
+  "rows": 12,
+  "margin_x": 400,
+  "margin_y": 400,
+  "total_cells": 252,
+  "edge_count": 251,
+  "solution_cells": 130,
+  "coverage_pct": 51.6,
+  "turns": 80,
+  "dead_ends": 25,
+  "junctions": 23,
+  "bg_color": "#0D1117",
+  "wall_color": "#4B5578",
+  "solution_color": "#8B0000",
+  "solution_style": "flush",
+  "random_color": {
+    "polarity": "dark",
+    "bg": "#161D11",
+    "wall": "#B998C8",
+    "solution": "#277AA0",
+    "contrast": 6.89
+  }
+}
