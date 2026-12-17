@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-16",
-  "seed": "2026-12-16",
-  "seed_fingerprint": "858eebc1a907",
+  "date": "2026-12-17",
+  "seed": "2026-12-17",
+  "seed_fingerprint": "d1a6a939a589",
   "algorithm": "dfs",
   "width": 7680,
   "height": 4800,
@@ -13,20 +13,20 @@
   "margin_y": 400,
   "total_cells": 252,
   "edge_count": 251,
-  "solution_cells": 162,
-  "coverage_pct": 64.3,
-  "turns": 102,
-  "dead_ends": 26,
-  "junctions": 24,
+  "solution_cells": 146,
+  "coverage_pct": 57.9,
+  "turns": 98,
+  "dead_ends": 25,
+  "junctions": 22,
   "bg_color": "#0D1117",
   "wall_color": "#4B5578",
   "solution_color": "#8B0000",
   "solution_style": "flush",
   "random_color": {
     "polarity": "dark",
-    "bg": "#151C28",
-    "wall": "#ABB46A",
-    "solution": "#9B226E",
-    "contrast": 7.71
+    "bg": "#271722",
+    "wall": "#81D9CB",
+    "solution": "#2A529D",
+    "contrast": 10.33
   }
 }
