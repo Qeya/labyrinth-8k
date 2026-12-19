@@ -126,6 +126,5 @@ jobs:
 
           SEED_HASH=$(python -c "import json; print(json.load(open('daily/manifest.json'))['seed_fingerprint'])")
           git commit \
-            -m "chore(daily): generate 8K maze PNGs for ${TARGET_DATE} [${SEED_HASH}]" \
-            -m "Co-authored-by: Qeya <qeyalol@gmail.com>"
+            -m "chore(daily): generate 8K maze PNGs for ${TARGET_DATE} [${SEED_HASH}]"
           git push origin HEAD:main
