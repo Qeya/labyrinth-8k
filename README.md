@@ -54,7 +54,7 @@ Alongside the consistent GitHub Slate default (`#0D1117` background + `#4B5578` 
 
 <!-- MAZE:RANDOM_COLOR:START -->
 <p align="center">
-  <sub>Today's roll: <strong>DARK</strong> polarity &middot; BG <code>#15281F</code> &middot; Wall <code>#C874A6</code> &middot; Solution <code>#3D1796</code> &middot; Contrast <code>4.8:1</code></sub>
+  <sub>Today's roll: <strong>LIGHT</strong> polarity &middot; BG <code>#EBD6DD</code> &middot; Wall <code>#2E5761</code> &middot; Solution <code>#86C337</code> &middot; Contrast <code>5.73:1</code></sub>
 </p>
 
 <a href="daily/latest_color.png">
@@ -64,7 +64,7 @@ Alongside the consistent GitHub Slate default (`#0D1117` background + `#4B5578` 
 <br />
 
 <details>
-<summary>Reveal Random Color Solution (<code>#3D1796</code>)</summary>
+<summary>Reveal Random Color Solution (<code>#86C337</code>)</summary>
 
 <br />
 
@@ -82,15 +82,15 @@ Alongside the consistent GitHub Slate default (`#0D1117` background + `#4B5578` 
 <!-- MAZE:DAILY_STATS:START -->
 | Specification | Value |
 | :--- | :--- |
-| **Edition Date** | `2026-12-24` |
-| **Seed Input / Hash** | `2026-12-24` (`9642e61bcd57`) |
+| **Edition Date** | `2026-12-25` |
+| **Seed Input / Hash** | `2026-12-25` (`510e8b864363`) |
 | **Algorithm** | Iterative DFS Backtracker (`dfs`) |
 | **Canvas / Export** | `7680 x 4800 px` (8K PNG + SVG) |
 | **Consistent Unit** | `160px` grid square &middot; `400 x 400px` outer margin |
 | **Grid Topology** | `21 x 12` (`252` cells, `251` passages) |
-| **Optimal Solution** | `116` cells (`46.0%` traversal) &middot; `73` turns |
+| **Optimal Solution** | `92` cells (`36.5%` traversal) &middot; `61` turns |
 | **Default Palette** | BG `#0D1117` &middot; Wall `#4B5578` &middot; Flush Solution `#8B0000` |
-| **Random Color Pair** | `dark` &middot; BG `#15281F` &middot; Wall `#C874A6` (`4.8:1`) |
+| **Random Color Pair** | `light` &middot; BG `#EBD6DD` &middot; Wall `#2E5761` (`5.73:1`) |
 <!-- MAZE:DAILY_STATS:END -->
 
 ---
@@ -147,6 +147,7 @@ labyrinth8k generate --color-mode random-dark --unit 160 --png --out ./maze_dark
 <!-- MAZE:HISTORY:START -->
 | Date | Seed Hash | Algorithm | Grid | Path Steps | Random Pair | Files |
 | :--- | :--- | :--- | :--- | ---: | :--- | :--- |
+| `2026-12-25` | `510e8b864363` | `dfs` | `21x12` | `92` | `light` `#EBD6DD`/`#2E5761` | [Wallpaper](archive/2026-12-25.png) &middot; [Color](archive/2026-12-25_color.png) &middot; [Solution](archive/2026-12-25_solution.png) |
 | `2026-12-24` | `9642e61bcd57` | `dfs` | `21x12` | `116` | `dark` `#15281F`/`#C874A6` | [Wallpaper](archive/2026-12-24.png) &middot; [Color](archive/2026-12-24_color.png) &middot; [Solution](archive/2026-12-24_solution.png) |
 | `2026-12-23` | `a054839d1474` | `dfs` | `21x12` | `58` | `light` `#E6DDDB`/`#1D4D53` | [Wallpaper](archive/2026-12-23.png) &middot; [Color](archive/2026-12-23_color.png) &middot; [Solution](archive/2026-12-23_solution.png) |
 | `2026-12-22` | `5dc2a46ada72` | `dfs` | `21x12` | `96` | `light` `#E4F1ED`/`#62374D` | [Wallpaper](archive/2026-12-22.png) &middot; [Color](archive/2026-12-22_color.png) &middot; [Solution](archive/2026-12-22_solution.png) |
